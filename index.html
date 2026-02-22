@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitsilano Physio | Mastery in Motion</title>
+    <meta name="description" content="Trusted by Kitsilano since 1979. Vancouver's longest-running physiotherapy clinic offering manual therapy, IMS, shockwave, vestibular rehab, pelvic health, ICBC & WorkSafe BC.">
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for the Multi-Step Slide-out Drawer logic -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kitsNavy: '#0D1B2A',
+                        activeTeal: '#00A896',
+                        matteStone: '#F4F4F9',
+                        cedarBlack: '#1E1E24',
+                        driftwood: '#EAE0D5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
+        .glass-nav {
+            background: rgba(13, 27, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<!-- Alpine.js State: Controls the drawer and the booking steps -->
+<body class="bg-matteStone text-cedarBlack font-sans antialiased" x-data="{ drawerOpen: false, bookingStep: 'start' }">
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- UPGRADED SLIDE-OUT BOOKING DRAWER (from ai_studio_code_2)     -->
+    <!-- with REAL JaneApp team data + deep-link booking               -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="relative z-50" aria-labelledby="slide-over-title" role="dialog" aria-modal="true" x-show="drawerOpen" x-cloak>
+        <!-- Background Blur Overlay -->
+        <div x-show="drawerOpen" 
+             x-transition:enter="ease-in-out duration-500" 
+             x-transition:enter-start="opacity-0" 
+             x-transition:enter-end="opacity-100 backdrop-blur-sm" 
+             x-transition:leave="ease-in-out duration-500" 
+             x-transition:leave-start="opacity-100 backdrop-blur-sm" 
+             x-transition:leave-end="opacity-0" 
+             class="fixed inset-0 bg-kitsNavy bg-opacity-40 backdrop-blur-md transition-opacity" 
+             @click="drawerOpen = false; setTimeout(() => bookingStep = 'start', 500)"></div>
+
+        <div class="fixed inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+                    <!-- Drawer Panel -->
+                    <div x-show="drawerOpen" 
+                         x-transition:enter="transform transition ease-in-out duration-500 sm:duration-700" 
+                         x-transition:enter-start="translate-x-full" 
+                         x-transition:enter-end="translate-x-0" 
+                         x-transition:leave="transform transition ease-in-out duration-500 sm:duration-700" 
+                         x-transition:leave-start="translate-x-0" 
+                         x-transition:leave-end="translate-x-full" 
+                         class="pointer-events-auto w-screen max-w-md">
+                        <div class="flex h-full flex-col bg-white shadow-2xl">
+                            
+                            <!-- Drawer Header -->
+                            <div class="flex items-center justify-between px-6 py-6 border-b border-gray-200">
+                                <div class="flex items-center gap-3">
+                                    <!-- Back button (only shows if not on start step) -->
+                                    <button x-show="bookingStep !== 'start'" @click="bookingStep = 'start'" class="text-gray-400 hover:text-kitsNavy transition">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                                    </button>
+                                    <h2 class="text-xl font-serif font-semibold text-kitsNavy">Book Appointment</h2>
+                                </div>
+                                <button @click="drawerOpen = false; setTimeout(() => bookingStep = 'start', 500)" class="text-gray-400 hover:text-gray-600">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                                </button>
+                            </div>
+
+                            <!-- Drawer Content Area -->
+                            <div class="relative flex-1 px-6 py-8 overflow-y-auto bg-matteStone">
+                                
+                                <!-- ─── STEP 1: New vs Returning ─── -->
+                                <div x-show="bookingStep === 'start'" x-transition.opacity class="space-y-4">
+                                    <h3 class="text-lg font-medium text-kitsNavy mb-6">Welcome. Are you a new or returning patient?</h3>
+                                    
+                                    <button @click="bookingStep = 'returning'" class="w-full bg-white border border-gray-200 p-6 rounded-xl hover:border-activeTeal hover:shadow-md transition text-left group flex items-center justify-between">
+                                        <div>
+                                            <p class="font-semibold text-kitsNavy text-lg">I'm a Returning Patient</p>
+                                            <p class="text-sm text-gray-500 mt-1">Book directly with your physiotherapist.</p>
+                                        </div>
+                                        <div class="text-gray-300 group-hover:text-activeTeal transition text-xl">→</div>
+                                    </button>
+
+                                    <button @click="bookingStep = 'new'" class="w-full bg-white border border-gray-200 p-6 rounded-xl hover:border-activeTeal hover:shadow-md transition text-left group flex items-center justify-between">
+                                        <div>
+                                            <p class="font-semibold text-kitsNavy text-lg">I'm a New Patient</p>
+                                            <p class="text-sm text-gray-500 mt-1">Match with a specialist for your first assessment.</p>
+                                        </div>
+                                        <div class="text-gray-300 group-hover:text-activeTeal transition text-xl">→</div>
+                                    </button>
+                                </div>
+
+                                <!-- ─── STEP 2A: Returning Patient → Select Practitioner ─── -->
+                                <div x-show="bookingStep === 'returning'" x-cloak x-transition.opacity>
+                                    <h3 class="text-sm uppercase tracking-wider text-gray-500 font-semibold mb-4">Select your practitioner</h3>
+                                    <div class="space-y-3">
+
+                                        <!-- Justin Kim -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/54" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjItMDItMDkvMjIyNDQ1LzBkYzFkMDVhLTMxZTktNGZlOS1hM2YyLWM2ZTliOGU4NThhYS9KdXN0aW4gS2ltLmpwZyJdLFsicCIsInRodW1iIiwiMTkyeDIyOCMiXV0?sha=bc454227b374b931&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Justin Kim">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Justin Kim</p>
+                                                <p class="text-xs text-gray-500">MScPT · Sports, Manual Therapy, IMS</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Bade Ologunde -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/77" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjYtMDEtMDcvMjM0NjM1LzZlNTkyODQyLWY3ZDQtNGM1Mi1hNWYwLTA5NTk5MzM2NDA0MS9iYWRlIDExLnBuZyJdLFsicCIsInRodW1iIiwiMTkyeDIyOCMiXV0?sha=a577b4abb1ecfafe&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Bade Ologunde">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Bade Ologunde</p>
+                                                <p class="text-xs text-gray-500">MPT, BKin · Sports, Knee/Ankle, Neck/Back</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Paul Chang -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/3" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjItMDctMjcvMTk1MDUwL2NjNDVhY2ExLTFmYTUtNGQ0OS1hMjk0LWRjMjY2ODhhZDRhMi9QYXVsIDIuanBnIl0sWyJwIiwidGh1bWIiLCIxOTJ4MjI4IyJdXQ?sha=57ef20c7a95c23ed&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Paul Chang">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Paul Chang</p>
+                                                <p class="text-xs text-gray-500">DPT · Manual Therapy, TMJ, Acupuncture</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Gail Mattuck -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/4" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjItMDctMDQvMTc1OTMwLzQxMjE2YWM4LTg4NjItNGUzZS1iN2M5LTUwZGMwMzcwYjY0Ny9HYWlsIEVkaXRlZCAyLTMuanBnIl0sWyJwIiwidGh1bWIiLCIxOTJ4MjI4IyJdXQ?sha=e196e476c30136e7&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Gail Mattuck">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Gail Mattuck</p>
+                                                <p class="text-xs text-gray-500">B.M.R. (P.T.) · Posture, Shoulder, MVA</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Greg Cugnet -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/42" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjItMDItMjYvMDA1MTIzLzI1ZjMxYjBiLWU2NWYtNDQwYS1iNjlkLWQzMzRkOWU0YzkxZi9HcmVnIDMuanBnIl0sWyJwIiwidGh1bWIiLCIxOTJ4MjI4IyJdXQ?sha=5c37de3070db47b3&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Greg Cugnet">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Greg Cugnet</p>
+                                                <p class="text-xs text-gray-500">MScPT · IMS, Running Injuries, Back/Hip</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Sarah Leong -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/5" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjItMDctMDQvMTgwMDI0L2Q5NjFlY2FjLTRkN2QtNDM3YS05MmY4LTgwY2IwNWIwYTVkMC9TYXJhaCBFZGl0ZWQtMy5qcGciXSxbInAiLCJ0aHVtYiIsIjE5MngyMjgjIl1d?sha=6e2a79ae37e93f72&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Sarah Leong">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Sarah Leong</p>
+                                                <p class="text-xs text-gray-500">MPT · Pelvic Health, Neuro, Running</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Parmis Atashzay -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/65" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjMtMDktMDcvMDUyMjIwL2ZlYzk0YjNjLWY1NDgtNGUwYi1iM2FkLWUyODVlNWZmZDk0Ny9QYXJtaXMgNDAweDM4MC5qcGciXSxbInAiLCJ0aHVtYiIsIjE5MngyMjgjIl1d?sha=d8c4d597091634e1&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Parmis Atashzay">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Parmis Atashzay</p>
+                                                <p class="text-xs text-gray-500">MScPT · Vestibular Rehab, IMS, TMJ</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Shirley Estey -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/2" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjQtMDUtMTYvMDUzNDE2L2NmYTk3YzI2LTZiZDgtNGNkOS05MTczLTQwMmE1OWM5ZGZlYi9TaGlybGV5IEVkaXRlZCBCRyA0MDB4MzgwLmpwZyJdLFsicCIsInRodW1iIiwiMTkyeDIyOCMiXV0?sha=b6e39deddea65634&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Shirley Estey">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Shirley Estey</p>
+                                                <p class="text-xs text-gray-500">MPT, CAFCI, CGIMS · IMS, Vestibular, Manual</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Divider -->
+                                        <div class="pt-2 pb-1">
+                                            <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Other Practitioners</p>
+                                        </div>
+
+                                        <!-- Christine Wang -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/63" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <img src="https://assets-jane-cac1-23.janeapp.net/pub/W1siZiIsImRyYWdvbmZseS8xMjkyMC91c2VyL3Bob3RvLzIwMjMtMDYtMjkvMjE1NjA4LzczNTQxYTU2LTg2MWUtNDQyMC04ZjRlLTQyYTUxODcyOWRiMy9DaHJpc3RpbmUgMi5qcGciXSxbInAiLCJ0aHVtYiIsIjE5MngyMjgjIl1d?sha=56ea97e39a31b68f&for=kitsilanophysio.janeapp.com" class="w-12 h-12 rounded-full object-cover" alt="Christine Wang">
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Christine Wang</p>
+                                                <p class="text-xs text-gray-500">R.Ac · TCM Acupuncture, Cosmetic Acupuncture</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                        <!-- Angela Gray -->
+                                        <a href="https://kitsilanophysio.janeapp.com/#/staff_member/61" target="_blank" class="bg-white p-4 rounded-xl border border-gray-100 flex items-center gap-4 hover:border-activeTeal hover:shadow-sm cursor-pointer transition block">
+                                            <div class="w-12 h-12 rounded-full bg-kitsNavy flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">AG</div>
+                                            <div class="flex-1">
+                                                <p class="font-medium text-kitsNavy">Angela Gray</p>
+                                                <p class="text-xs text-gray-500">RMT · Massage Therapy, Lymphatic Drainage</p>
+                                            </div>
+                                            <div class="text-gray-300 text-sm">→</div>
+                                        </a>
+
+                                    </div>
+                                </div>
+
+                                <!-- ─── STEP 2B: New Patient → Select Service ─── -->
+                                <div x-show="bookingStep === 'new'" x-cloak x-transition.opacity>
+                                    <h3 class="text-sm uppercase tracking-wider text-gray-500 font-semibold mb-4">What brings you in?</h3>
+                                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                                        <select id="serviceSelect" class="w-full border-gray-300 rounded-md p-4 mb-6 bg-gray-50 border focus:ring-activeTeal focus:border-activeTeal text-kitsNavy">
+                                            <option value="physiotherapy">Physiotherapy (General Assessment)</option>
+                                            <option value="shockwave-therapy">Shockwave Therapy</option>
+                                            <option value="vestibular-rehabilitation">Vestibular Rehabilitation</option>
+                                            <option value="intramuscular-stimulation-ims">IMS / Dry Needling</option>
+                                            <option value="pelvic-health-physiotherapy-women-s-health">Pelvic Health / Women's Health</option>
+                                            <option value="spinal-decompression">Spinal Decompression</option>
+                                            <option value="icbc-physiotherapy">ICBC - Motor Vehicle Accident</option>
+                                            <option value="worksafebc-physiotherapy">WorkSafe BC - Workplace Injury</option>
+                                            <option value="massage-therapy">Massage Therapy</option>
+                                            <option value="traditional-chinese-medicine-tcm-acupuncture">TCM Acupuncture</option>
+                                            <option value="cosmetic-acupuncture">Cosmetic Acupuncture</option>
+                                            <option value="temporo-mandibular-joints-tmj">TMJ Therapy</option>
+                                        </select>
+                                        <button onclick="window.open('https://kitsilanophysio.janeapp.com/#/' + document.getElementById('serviceSelect').value, '_blank')" class="w-full bg-kitsNavy text-white py-4 rounded-md hover:bg-gray-800 transition font-medium">Find Next Available Time →</button>
+                                    </div>
+                                    
+                                    <!-- ICBC/WSBC note -->
+                                    <div class="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-xl">
+                                        <p class="text-xs text-amber-800"><strong>ICBC or WorkSafe BC?</strong> For initial visits, please call <a href="tel:604-731-7319" class="underline font-semibold">604-731-7319</a> with your claim number. Subsequent visits can be booked online.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- GLASSMORPHISM NAVIGATION (exact from design reference)        -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <nav class="fixed w-full z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-4 h-4 bg-activeTeal rounded-full"></div>
+                    <span class="text-white font-serif font-semibold text-xl tracking-wide">Kitsilano Physio</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="text-gray-200 hover:text-white text-sm tracking-wide transition">The Clinic</a>
+                    <a href="#services" class="text-gray-200 hover:text-white text-sm tracking-wide transition">Services</a>
+                    <a href="#" class="text-gray-200 hover:text-white text-sm tracking-wide transition">Our Team</a>
+                    <button @click="drawerOpen = true" class="bg-activeTeal text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-teal-500 transition shadow-lg shadow-teal-500/30">Book Now</button>
+                </div>
+                <!-- Mobile menu button -->
+                <button @click="drawerOpen = true" class="md:hidden bg-activeTeal text-white px-5 py-2 rounded-full text-sm font-medium">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- IMMERSIVE HERO SECTION (exact from design reference)          -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- AI/Unsplash Placeholder Image (Dark PNW Vibe) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?q=80&w=2000&auto=format&fit=crop" alt="Active lifestyle Vancouver" class="w-full h-full object-cover object-center scale-105" />
+            <div class="absolute inset-0 bg-kitsNavy bg-opacity-60 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-kitsNavy opacity-90"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto mt-20">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif text-white mb-6 leading-tight">Mastery in <span class="italic text-activeTeal">Motion.</span></h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">Trusted by Kitsilano since 1979. We combine 40 years of clinical data with modern movement science to keep Vancouver doing what it loves.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button @click="drawerOpen = true" class="bg-activeTeal text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-teal-500 transition transform hover:-translate-y-1 shadow-lg shadow-teal-500/20">Book Assessment</button>
+                <a href="#services" class="bg-transparent border border-gray-400 text-white px-8 py-4 rounded-full text-lg font-medium hover:border-white hover:bg-white/5 transition">Explore Services</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- CONTINUOUS MARQUEE (exact from design reference)              -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="bg-cedarBlack py-4 overflow-hidden border-y border-gray-800">
+        <div class="whitespace-nowrap">
+            <div class="animate-marquee text-activeTeal text-sm font-semibold tracking-widest uppercase">
+                OVER 40 YEARS OF CLINICAL EXCELLENCE &nbsp;&nbsp;•&nbsp;&nbsp; TRUSTED BY WEEKEND WARRIORS &nbsp;&nbsp;•&nbsp;&nbsp; PRESERVING LONGEVITY &nbsp;&nbsp;•&nbsp;&nbsp; OPTIMIZING PERFORMANCE &nbsp;&nbsp;•&nbsp;&nbsp; EVIDENCE-BASED CARE &nbsp;&nbsp;•&nbsp;&nbsp; OVER 40 YEARS OF CLINICAL EXCELLENCE &nbsp;&nbsp;•&nbsp;&nbsp; TRUSTED BY WEEKEND WARRIORS &nbsp;&nbsp;•&nbsp;&nbsp; PRESERVING LONGEVITY &nbsp;&nbsp;•&nbsp;&nbsp; OPTIMIZING PERFORMANCE
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- THE DIVIDE - SPLIT SCREEN (exact from design reference)       -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section class="flex flex-col md:flex-row h-auto md:h-[80vh] w-full bg-kitsNavy">
+        <!-- Tech/Lulu Crowd -->
+        <div class="w-full md:w-1/2 relative group overflow-hidden cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 group-hover:opacity-70 transition duration-700 ease-out">
+            <div class="absolute inset-0 bg-kitsNavy/40 group-hover:bg-transparent transition duration-700"></div>
+            <div class="relative z-10 h-full flex flex-col justify-end p-12 md:p-20">
+                <p class="text-activeTeal font-medium tracking-widest uppercase text-sm mb-3">Athletes & Professionals</p>
+                <h2 class="text-4xl font-serif text-white mb-4">Optimize Performance.</h2>
+                <p class="text-gray-300 font-light max-w-sm mb-6 opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">Fix desk posture, recover faster, and push your limits with modern movement science.</p>
+            </div>
+        </div>
+        <!-- Longevity Crowd -->
+        <div class="w-full md:w-1/2 relative group overflow-hidden cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 group-hover:opacity-70 transition duration-700 ease-out">
+            <div class="absolute inset-0 bg-kitsNavy/40 group-hover:bg-transparent transition duration-700"></div>
+            <div class="relative z-10 h-full flex flex-col justify-end p-12 md:p-20">
+                <p class="text-activeTeal font-medium tracking-widest uppercase text-sm mb-3">Aging Healthily</p>
+                <h2 class="text-4xl font-serif text-white mb-4">Preserve Longevity.</h2>
+                <p class="text-gray-300 font-light max-w-sm mb-6 opacity-0 group-hover:opacity-100 transition duration-500 transform translate-y-4 group-hover:translate-y-0">Move without pain, recover from surgery, and reclaim your daily life with our senior specialists.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- BENTO BOX SERVICES GRID (exact from design reference)         -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="services" class="py-24 px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="mb-16">
+            <h2 class="text-4xl md:text-5xl font-serif text-kitsNavy mb-4">Precision Treatments.<br>Proven Results.</h2>
+            <p class="text-gray-600 max-w-xl">We don't chase symptoms. We find the source. Select a discipline below to learn how we rebuild you.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+            <!-- Card 1 (Large) -->
+            <div class="md:col-span-2 md:row-span-2 relative rounded-3xl overflow-hidden group shadow-lg cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1611078839255-06cba6b8ebde?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-cedarBlack/90 via-cedarBlack/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8">
+                    <h3 class="text-3xl font-serif text-white mb-2">Manual Therapy</h3>
+                    <p class="text-gray-300">Hands-on alignment, joint mobilization, and soft tissue release to restore natural movement.</p>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="relative rounded-3xl overflow-hidden group shadow-lg bg-kitsNavy cursor-pointer p-8 flex flex-col justify-end">
+                <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1000&auto=format&fit=crop')] bg-cover mix-blend-overlay group-hover:scale-105 transition duration-700"></div>
+                <h3 class="text-2xl font-serif text-white mb-2 relative z-10">IMS / Dry Needling</h3>
+                <p class="text-gray-400 text-sm relative z-10">Releasing deep muscular tension and nerve irritation directly at the source.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="relative rounded-3xl overflow-hidden group shadow-lg bg-driftwood cursor-pointer p-8 flex flex-col justify-end">
+                <h3 class="text-2xl font-serif text-kitsNavy mb-2 relative z-10">Shockwave Therapy</h3>
+                <p class="text-gray-700 text-sm relative z-10">Accelerated cellular healing for chronic, stubborn tendon pain and plantar fasciitis.</p>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <button class="text-kitsNavy font-medium border-b border-kitsNavy pb-1 hover:text-activeTeal hover:border-activeTeal transition">
+                + View All 15 Specialized Services
+            </button>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- FOOTER / FRICTIONLESS BOOKING (exact from design reference)   -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <footer class="bg-cedarBlack py-24 px-6 border-t-[12px] border-activeTeal">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-6xl font-serif text-white mb-8">Your body isn't waiting.<br><span class="text-gray-500 italic">Why are you?</span></h2>
+            
+            <div class="bg-white/5 p-2 rounded-full inline-flex flex-col sm:flex-row items-center max-w-2xl mx-auto border border-white/10 backdrop-blur-sm gap-2">
+                <div class="px-6 py-3 text-gray-300 w-full sm:w-auto text-left">
+                    <span class="text-sm uppercase tracking-wider text-gray-500 block mb-1">I need help with my</span>
+                    <select id="footerServiceSelect" class="bg-transparent text-white text-lg font-serif outline-none appearance-none cursor-pointer w-full">
+                        <option value="physiotherapy">Back & Spine</option>
+                        <option value="physiotherapy">Neck & Shoulders</option>
+                        <option value="physiotherapy">Knees & Joints</option>
+                        <option value="spinal-decompression">Post-Surgical Rehab</option>
+                    </select>
+                </div>
+                <button @click="drawerOpen = true" class="w-full sm:w-auto bg-activeTeal text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-teal-500 transition shadow-lg m-1">
+                    Match & Book
+                </button>
+            </div>
+
+            <div class="mt-24 pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Kitsilano Physiotherapy. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="https://maps.google.com/?q=2902+West+Broadway+Suite+306+Vancouver" target="_blank" class="hover:text-white transition">2902 W Broadway, Suite 306, Vancouver</a>
+                    <a href="tel:604-731-7319" class="hover:text-white transition">604-731-7319</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
